@@ -1,0 +1,11 @@
+﻿# 敏感凭据与本机配置
+.env.local
+config.json
+
+# 运行产物（历史截图/日志，体积大）
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

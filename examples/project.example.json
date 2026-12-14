@@ -1,0 +1,29 @@
+{
+  "name": "example-game",
+  "package": "com.example.game",
+  "kb_dir": "../my-game-qa-kb",
+  "rules_dir": "rules",
+  "recipes_dir": "recipes",
+  "icons_dir": "assets/icons",
+  "runs_dir": "runs",
+  "checklist": "rules/spec_checklist.md",
+  "dismiss_icons": [
+    "close_x"
+  ],
+  "default_goal": "探索游戏主城及核心功能入口，自动关闭弹窗，检查报错、卡死及3D模型与UI显示异常",
+  "logcat": {
+    "extra_error_keywords": [],
+    "ignore_keywords": []
+  },
+  "safety": {
+    "require_confirm": true,
+    "allowed_http_hosts": [],
+    "allowed_time_change_server_ids": [],
+    "allowed_cmd_prefixes": [
+      "python \"{framework}/hooks/safe_db_hook.py\""
+    ],
+    "allowed_test_uids": [],
+    "allowed_db_hosts": [],
+    "allowed_redis_hosts": []
+  }
+}

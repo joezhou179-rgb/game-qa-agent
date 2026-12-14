@@ -1,0 +1,110 @@
+{
+  "name": "活动跨时间轴分段验收模板（支持内网Manager改时间 + 改库）",
+  "description": "演示如何把需要改时间/改库的活动测试拆成多阶段：开启态 → 改时间跨天 → 刷新态 → 结算态，最终合并为同一份终审台HTML",
+  "audit_focus": "重点检查活动入口红点、倒计时显示、跨天任务重置、领奖后数值与红点消除、以及多语言文案爆框。",
+  "perf_redlines": {
+    "max_jank_pct": 18.0,
+    "leak_growth_mb": 100.0,
+    "max_temp_c": 44.0
+  },
+  "stages": [
+    {
+      "id": "day1_open",
+      "name": "阶段1：活动开启态验收",
+      "before_hooks": [
+        {
+          "type": "cmd",
+          "name": "可选：改库预置账号初始测试状态",
+          "enabled": false,
+          "command": "python path/to/hooks/prepare_activity_user.py --uid 10086"
+        }
+      ],
+      "steps": [
+        {
+          "action": "tap",
+          "x": 960,
+          "y": 175,
+          "wait": 1.8,
+          "screen": "活动中心首页",
+          "reason": "进入活动中心检查活动开启状态与入口红点",
+          "audit": true
+        },
+        {
+          "action": "ai_explore",
+          "steps": 4,
+          "wait": 1.5,
+          "goal": "在当前活动页面内查看任务列表、奖励预览与规则说明弹窗，不要点真实充值"
+        }
+      ]
+    },
+    {
+      "id": "day2_crossday",
+      "name": "阶段2：跨天0点刷新态验收",
+      "before_hooks": [
+        {
+          "type": "pause",
+          "name": "方式A(默认最稳)：人工在内网Manager网页改时间",
+          "enabled": true,
+          "message": "请在内网 Manager 网站将测试服时间调整为【第2天 00:01:00】（如需顺带改库请一并完成），改完后按回车继续自动验跨天态..."
+        },
+        {
+          "type": "http",
+          "name": "方式B(进阶全自动)：直调内网Manager改时间接口(F12抓包后启用)",
+          "enabled": false,
+          "method": "POST",
+          "url": "http://your-internal-manager.local/api/server/setTime",
+          "headers": {
+            "Cookie": "${MANAGER_COOKIE}"
+          },
+          "json": {
+            "serverId": 1,
+            "targetTime": "2026-12-05 00:01:00"
+          },
+          "expect_status": 200
+        }
+      ],
+      "steps": [
+        {
+          "action": "restart_app",
+          "wait": 6.0,
+          "screen": "跨天重登",
+          "reason": "改时间后重启客户端拉取最新服务端时间戳与活动状态",
+          "audit": false
+        },
+        {
+          "action": "ai_explore",
+          "steps": 5,
+          "wait": 1.8,
+          "goal": "登录进主城，重新打开活动中心检查跨天刷新、每日签到/任务重置与红点是否正常"
+        }
+      ]
+    },
+    {
+      "id": "settlement",
+      "name": "阶段3：活动结束结算与邮件补发验收",
+      "before_hooks": [
+        {
+          "type": "pause",
+          "name": "改时间到活动结束后",
+          "enabled": true,
+          "message": "请在内网 Manager 网站将测试服时间调整到【活动结束后 2 分钟】，完成后按回车自动验收结算/入口消失/邮件..."
+        }
+      ],
+      "steps": [
+        {
+          "action": "restart_app",
+          "wait": 6.0,
+          "screen": "结算后重登",
+          "reason": "重启客户端验证活动入口下线与结算邮件",
+          "audit": false
+        },
+        {
+          "action": "ai_explore",
+          "steps": 4,
+          "wait": 1.8,
+          "goal": "检查活动入口是否按期消失，并打开邮箱查看是否有异常或补发奖励"
+        }
+      ]
+    }
+  ]
+}

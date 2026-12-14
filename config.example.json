@@ -1,0 +1,41 @@
+{
+  "project_dir": "../qa-project-example",
+  "adb": {
+    "adb_path": "",
+    "serial": "",
+    "package": ""
+  },
+  "vlm": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "api_key": "",
+    "base_url": "",
+    "proxy": "",
+    "timeout": 60
+  },
+  "default_goal": "探索游戏主城及核心功能入口（活动、商城、背包、社交等），自动关闭弹窗，检查报错、卡死及3D模型与UI显示异常",
+  "vision_mode": "som_lite",
+  "som": {
+    "enable_ocr": true,
+    "enable_icons": true,
+    "include_grid": true,
+    "max_elements": 45,
+    "icon_threshold": 0.9
+  },
+  "max_steps": 15,
+  "action_wait_sec": 1.8,
+  "stall_diff_threshold": 1.8,
+  "logcat": {
+    "extra_error_keywords": [],
+    "ignore_keywords": []
+  },
+  "safety": {
+    "require_confirm": true,
+    "allowed_http_hosts": [],
+    "allowed_time_change_server_ids": [],
+    "allowed_cmd_prefixes": [],
+    "allowed_test_uids": [],
+    "allowed_db_hosts": [],
+    "allowed_redis_hosts": []
+  }
+}
